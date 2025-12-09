@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulo Mendes - Direito Público e Gestão Governamental</title>
+    <!-- Carrega o Tailwind CSS para estilização fácil e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de fonte padrão -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* Fundo branco e limpo */
+        }
+        /* Estilo para links de navegação para ter um toque mais formal */
+        .nav-link {
+            transition: color 0.3s, border-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover {
+            border-bottom-color: #1e40af; /* Azul forte no hover */
+            color: #1e40af;
+        }
+        /* Estilo do Modal (oculto por padrão) */
+        .modal {
+            display: none;
+        }
+        .modal.open {
+            display: flex;
+        }
+        /* Estilo para a imagem de perfil com a borda azul (AGORA ESTÁTICO) */
+        #profile-photo {
+            /* ATENÇÃO: Se a imagem não aparecer, o URL abaixo deve ser a sua foto de perfil mais recente. */
+            background-image: url('uploaded:Gemini_Generated_Image_mgl50rmgl50rmgl5 (2).jpg');
+            background-size: cover;
+            background-position: center;
+            /* Estilos de círculo e borda */
+            border-radius: 9999px; /* rounded-full */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); /* shadow-2xl */
+            border: 8px solid white; /* border-8 border-white */
+            outline: 4px solid rgba(59, 130, 246, 0.5); /* ring-4 ring-blue-500 ring-opacity-50 */
+            width: 256px;
+            height: 256px;
+            /* Certificar que a imagem de fundo não repete */
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Cabeçalho Institucional (Header) -->
+    <header class="shadow-md bg-white sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo/Título Principal -->
+                <a href="#" class="text-2xl font-extrabold text-blue-800 hover:text-blue-900 transition duration-300 rounded-lg p-1">
+                    PAULO MENDES | Direito & Gestão
+                </a>
+                <!-- Navegação (Desktop) -->
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#perfil" class="nav-link text-gray-700 hover:text-blue-800 font-semibold">Perfil</a>
+                    <a href="#experiencia" class="nav-link text-gray-700 hover:text-blue-800 font-semibold">Experiência</a>
+                    <a href="#certificacoes" class="nav-link text-gray-700 hover:text-blue-800 font-semibold">Certificações</a>
+                    <a href="#artigos" class="nav-link text-gray-700 hover:text-blue-800 font-semibold">Artigos</a>
+                    <a href="#contato" class="nav-link text-gray-700 hover:text-blue-800 font-semibold">Contato</a>
+                </nav>
+                <!-- Menu Hamburger (Mobile) -->
+                <button id="menu-button" class="md:hidden p-2 rounded-lg text-gray-600 hover:text-blue-800 hover:bg-gray-100 transition duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile (oculto por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl">
+            <nav class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#perfil" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 transition duration-300">Perfil</a>
+                <a href="#experiencia" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 transition duration-300">Experiência</a>
+                <a href="#certificacoes" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 transition duration-300">Certificações</a>
+                <a href="#artigos" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 transition duration-300">Artigos</a>
+                <a href="#contato" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 transition duration-300">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero/Perfil) -->
+    <main>
+        <section id="perfil" class="relative py-16 md:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                <!-- Imagem do Perfil (Coluna 1) -->
+                <div class="lg:col-span-1 flex flex-col items-center justify-center relative">
+                    <!-- Placeholder/Container da Foto de Perfil -->
+                    <div id="profile-photo"></div>
+                    
+                    <!-- Informação sobre foto estática -->
+                    <p class="text-sm text-gray-500 mt-2">Foto de perfil estática</p>
+
+                </div>
+                <!-- Conteúdo de Texto e Resumo (Colunas 2 e 3) -->
+                <div class="lg:col-span-2 text-center lg:text-left">
+                    <p class="text-xl font-medium text-blue-600 mb-2">Advogado | Servidor Público Estadual de Goiás</p>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight text-gray-900 mb-4">
+                        Dr. Paulo Sérgio Araújo Mendes da Silva
+                    </h1>
+                    <h2 class="text-2xl text-gray-700 font-semibold mb-6">
+                        Especialista em Direito Público, Gestão Governamental e Inovação.
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8 max-w-2xl lg:max-w-none mx-auto lg:mx-0">
+                        "Um agente da transformação, comprometido em impulsionar **licitações, convênios, contratos, emendas parlamentares e projetos de inovação**, visando o progresso e a eficiência na gestão pública do Estado de Goiás."
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start space-x-4">
+                        <a href="https://www.linkedin.com/in/jurispaulomendes/" target="_blank" class="text-blue-700 hover:text-blue-900 transition duration-300">
+                            <img src="https://placehold.co/32x32/1e40af/ffffff?text=in" alt="LinkedIn" class="inline-block w-8 h-8 rounded-md">
+                        </a>
+                        <a href="mailto:paulo.amsilva@goias.gov.br" class="text-blue-700 hover:text-blue-900 transition duration-300 flex items-center">
+                            <svg class="w-6 h-6 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2 4v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7"></path></svg>
+                            Email
+                        </a>
+                        <!-- Botão CTA para o foco principal: Artigos -->
+                        <a href="#artigos" class="px-6 py-2 bg-blue-800 text-white font-bold rounded-lg shadow-lg hover:bg-blue-900 transition duration-300 transform hover:scale-105">
+                            Leia meus Artigos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Experiência e Formação (Curriculum Vitae) -->
+        <section id="experiencia" class="py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 text-center mb-12 border-b-4 border-blue-600 inline-block mx-auto pb-2">
+                    Trajetória e Formação
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- Coluna 1: Experiência Profissional -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-blue-700 mb-6 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.25V9a2 2 0 00-2-2H5a2 2 0 00-2 2v7a2 2 0 002 2h7.25m4.73-8.88l3.66 3.66a2 2 0 010 2.83l-3.5 3.5a2 2 0 01-2.83 0l-3.66-3.66m6.33-6.33L10.5 12.5"></path></svg>
+                            Experiência Profissional
+                        </h3>
+                        <!-- Item de Experiência 1 -->
+                        <div class="mb-6 p-4 border-l-4 border-blue-500 bg-gray-50 rounded-lg">
+                            <p class="text-sm font-semibold text-gray-500">Dez/2023 - Atualmente</p>
+                            <h4 class="text-xl font-bold text-gray-900">Coordenador de Averbação</h4>
+                            <p class="text-blue-600 font-medium">Diretoria de Militares / GOIASPREV</p>
+                            <p class="text-gray-600 mt-2 text-sm">Responsável pela Concessão de Averbação de Tempo de Contribuição e Certidão de Tempo de Contribuição para Militares.</p>
+                        </div>
+                        <!-- Item de Experiência 2 -->
+                        <div class="mb-6 p-4 border-l-4 border-blue-500 bg-gray-50 rounded-lg">
+                            <p class="text-sm font-semibold text-gray-500">Ago/2017 - Dez/2023</p>
+                            <h4 class="text-xl font-bold text-gray-900">Analista de Gestão Governamental</h4>
+                            <p class="text-blue-600 font-medium">Universidade Estadual de Goiás (UEG)</p>
+                            <p class="text-gray-600 mt-2 text-sm">Atuação em Licitações, Contratos, Aquisições, Elaboração de Estudos Técnicos Preliminares, Termo de Referência, Emendas Parlamentares, Convênios e Pareceres.</p>
+                        </div>
+                        <!-- Membro OAB/GO -->
+                        <h3 class="text-xl font-bold text-blue-700 mt-8 mb-4">Comissões OAB/GO:</h3>
+                        <ul class="list-disc list-inside space-y-1 text-gray-600 ml-4">
+                            <li>Inovação;</li>
+                            <li>Direito Militar;</li>
+                            <li>Processo Legislativo e Políticas Públicas;</li>
+                            <li>Direito Precatórios;</li>
+                            <li>Direito Econômico.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Coluna 2: Formação Acadêmica e Especializações -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-blue-700 mb-6 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.201 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.799 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.799 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.201 18 16.5 18s-3.332.477-4.5 1.253"></path></svg>
+                            Formação Acadêmica
+                        </h3>
+                        <ul class="space-y-4">
+                            <!-- Especialização 1 (Mais recente - CONCLUÍDA) -->
+                            <li class="p-3 bg-white shadow-sm rounded-lg border border-gray-100">
+                                <p class="font-bold text-gray-900">Especialização em Projetos e Processos</p>
+                                <p class="text-sm text-blue-600">Escola de Governo Goiás (Concluída - 2025)</p>
+                            </li>
+                            <!-- Especialização 2 -->
+                            <li class="p-3 bg-white shadow-sm rounded-lg border border-gray-100">
+                                <p class="font-bold text-gray-900">Especialização em Direito Público</p>
+                                <p class="text-sm text-blue-600">Instituto Legale Educacional (2024)</p>
+                            </li>
+                            <!-- Bacharelado em Direito -->
+                            <li class="p-3 bg-white shadow-sm rounded-lg border border-gray-100">
+                                <p class="font-bold text-gray-900">Bacharelado em Direito</p>
+                                <p class="text-sm text-blue-600">Universidade Estadual de Goiás (UEG) (2023)</p>
+                            </li>
+                            <!-- Outras Especializações -->
+                            <li class="p-3 bg-white shadow-sm rounded-lg border border-gray-100">
+                                <p class="font-bold text-gray-900">Outras Especializações</p>
+                                <p class="text-sm text-gray-600">Direito Previdenciário (Instituto Legale), Direito Eleitoral, Gestão Pública (UEG), Compliance Pública.</p>
+                            </li>
+                        </ul>
+
+                        <h3 class="text-2xl font-bold text-blue-700 mt-10 mb-6 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.286L13 21l-2.286-6.857L3 12l5.714-2.286L10 3z"></path></svg>
+                            Títulos e Premiações
+                        </h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600 ml-4">
+                            <li>Certificado de Honra ao Mérito concedido pela GOIASPREV por ser servidor destaque na instituição (2025).</li>
+                            <li>Certificado de Honra ao Mérito (Serviços Advocatícios prestados ao Estado de Goiás - ALEGO) (2025).</li>
+                            <!-- Título CORRIGIDO para 2022 -->
+                            <li>Certificado de Honra ao Mérito (Serviços Públicos prestados ao Estado de Goiás - ALEGO) (2022).</li>
+                            <li>Laurea de Agradecimento (Ordem dos Advogados do Brasil - 2024).</li>
+                            <li>Campeão do Embaixadores da Cidadania (Estado de Goiás - 2023).</li>
+                            <li>Menção Honrosa (Câmara Municipal de Aparecida de Goiânia - 2021).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- NOVA SEÇÃO: CERTIFICAÇÕES E FORMAÇÃO CONTÍNUA (DINÂMICA) -->
+        <section id="certificacoes" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 border-b-4 border-blue-600 inline-block pb-2">
+                        Certificações e Formação Contínua
+                    </h2>
+                    <!-- Botão para abrir o Modal de Upload de Certificados -->
+                    <button id="open-cert-upload-modal" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition duration-300 transform hover:scale-[1.05] flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-3-3v6m-9-6a9 9 0 1118 0 9 9 0 01-18 0z"></path></svg>
+                        Carregar Certificado
+                    </button>
+                </div>
+
+                <p id="cert-loading-message" class="text-center text-gray-500 p-8">A carregar certificações...</p>
+
+                <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Conteúdo dinâmico será carregado aqui -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Seção de Artigos (Blog) - Onde o foco de conteúdo estará -->
+        <section id="artigos" class="py-16 md:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 border-b-4 border-blue-600 inline-block pb-2">
+                        Artigos e Publicações
+                    </h2>
+                    <!-- Botão para abrir o Modal de Upload de Artigos -->
+                    <button id="open-upload-modal" class="px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition duration-300 transform hover:scale-[1.05] flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        Carregar Artigo
+                    </button>
+                </div>
+                
+                <p class="text-xl text-gray-600 mb-10">
+                    Insights e análises aprofundadas sobre Direito Público, Lei de Licitações (14.133/2021) e Gestão Governamental.
+                </p>
+
+                <!-- Área onde os artigos dinâmicos serão exibidos -->
+                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Conteúdo dinâmico carregado do Firestore será inserido aqui -->
+                    <p id="loading-message" class="col-span-3 text-center text-gray-500">A carregar artigos...</p>
+                </div>
+                
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Novo Modal para Carregamento de Certificados -->
+    <div id="cert-upload-modal" class="modal fixed inset-0 bg-gray-900 bg-opacity-75 z-50 justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Carregar Nova Certificação</h3>
+                <button id="close-cert-upload-modal" class="text-gray-500 hover:text-gray-800 transition duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <form id="cert-upload-form" class="space-y-4">
+                <div>
+                    <label for="cert-title" class="block text-sm font-medium text-gray-700 mb-1">Nome do Curso/Certificação</label>
+                    <input type="text" id="cert-title" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="cert-institution" class="block text-sm font-medium text-gray-700 mb-1">Instituição</label>
+                    <input type="text" id="cert-institution" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                     <div>
+                        <label for="cert-category" class="block text-sm font-medium text-gray-700 mb-1">Área (Ex: Compliance, Licitações, Inovação)</label>
+                        <input type="text" id="cert-category" value="Inovação e Gestão" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="cert-year" class="block text-sm font-medium text-gray-700 mb-1">Ano</label>
+                        <input type="number" id="cert-year" value="2024" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+                <!-- CAMPO DE URL DE FICHEIRO SUBSTITUI INPUT FILE -->
+                <div>
+                    <label for="cert-file-url" class="block text-sm font-medium text-gray-700 mb-1">Link URL do Certificado (Opcional)</label>
+                    <input type="text" id="cert-file-url" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: https://drive.google.com/certificado.pdf">
+                </div>
+                
+                <button type="submit" id="submit-cert-upload" class="w-full py-2 px-4 bg-blue-800 text-white font-bold rounded-lg shadow-md hover:bg-blue-900 transition duration-300 flex items-center justify-center disabled:opacity-50" disabled>
+                    <svg id="loading-spinner-cert" class="hidden animate-spin h-5 w-5 mr-3 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span id="submit-text-cert">Carregar e Guardar</span>
+                </button>
+                <div id="cert-upload-progress-container" class="mt-4 hidden">
+                    <div class="text-sm font-medium text-gray-700 mb-1">Progresso: <span id="cert-upload-progress">0%</span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="upload-progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Carregamento de Artigos -->
+    <div id="upload-modal" class="modal fixed inset-0 bg-gray-900 bg-opacity-75 z-50 justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Carregar Novo Artigo</h3>
+                <button id="close-upload-modal" class="text-gray-500 hover:text-gray-800 transition duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <form id="article-upload-form" class="space-y-4">
+                <div>
+                    <label for="article-title" class="block text-sm font-medium text-gray-700 mb-1">Título do Artigo</label>
+                    <input type="text" id="article-title" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="article-summary" class="block text-sm font-medium text-gray-700 mb-1">Resumo (Max 200 caracteres)</label>
+                    <textarea id="article-summary" rows="3" maxlength="200" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"></textarea>
+                </div>
+                <!-- CAMPO DE URL DE FICHEIRO SUBSTITUI INPUT FILE -->
+                <div>
+                    <label for="article-file-url" class="block text-sm font-medium text-gray-700 mb-1">Link URL do Ficheiro (Opcional)</label>
+                    <input type="text" id="article-file-url" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: https://drive.google.com/artigo.pdf">
+                </div>
+                
+                <button type="submit" id="submit-upload" class="w-full py-2 px-4 bg-blue-800 text-white font-bold rounded-lg shadow-md hover:bg-blue-900 transition duration-300 flex items-center justify-center disabled:opacity-50" disabled>
+                    <svg id="loading-spinner-article" class="hidden animate-spin h-5 w-5 mr-3 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span id="submit-text-article">Carregar e Publicar</span>
+                </button>
+                <div id="upload-progress-container" class="mt-4 hidden">
+                    <div class="text-sm font-medium text-gray-700 mb-1">Progresso: <span id="upload-progress">0%</span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="upload-progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Novo Modal para Carregamento da Foto de Perfil (REMOVIDO POR ESTABILIDADE) -->
+    <!-- Mantive apenas para fins de referência de código, mas não está em uso no JS -->
+    <div id="profile-upload-modal" class="modal fixed inset-0 bg-gray-900 bg-opacity-75 z-50 justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-sm">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Alterar Foto de Perfil</h3>
+                <button id="close-profile-upload-modal" class="text-gray-500 hover:text-gray-800 transition duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <form id="profile-upload-form" class="space-y-4">
+                <div>
+                    <label for="profile-file" class="block text-sm font-medium text-gray-700 mb-1">Selecione uma imagem (JPG, PNG)</label>
+                    <input type="file" id="profile-file" accept="image/png, image/jpeg" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                
+                <button type="submit" id="submit-profile-upload" class="w-full py-2 px-4 bg-blue-800 text-white font-bold rounded-lg shadow-md hover:bg-blue-900 transition duration-300 flex items-center justify-center disabled:opacity-50" disabled>
+                    <svg id="loading-spinner-profile" class="hidden animate-spin h-5 w-5 mr-3 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span id="submit-text-profile">Carregar Nova Foto</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Rodapé (Footer) com Contato -->
+    <footer id="contato" class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Coluna 1: Logo e CTA -->
+            <div>
+                <h4 class="text-2xl font-bold text-blue-400 mb-4">PAULO MENDES</h4>
+                <p class="text-gray-400 text-sm">Construindo pontes entre o Direito e a Gestão Pública em Goiás.</p>
+                <a href="#artigos" class="mt-4 inline-block text-blue-400 hover:text-blue-300 transition duration-300 text-sm">Voltar ao topo</a>
+            </div>
+            <!-- Coluna 2: Contato -->
+            <div>
+                <h4 class="font-semibold text-lg mb-4 border-b border-gray-700 pb-1">Fale Conosco</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><strong class="text-white">Email:</strong> <a href="mailto:paulo.amsilva@goias.gov.br" class="hover:text-blue-400">paulo.amsilva@goias.gov.br</a></li>
+                    <li><strong class="text-white">Telefone:</strong> (62) 98241-6156</li>
+                    <li><strong class="text-white">Website:</strong> <a href="https://www.jurispaulomendes.com.br/" target="_blank" class="hover:text-blue-400">jurispaulomendes.com.br</a></li>
+                </ul>
+            </div>
+            <!-- Coluna 3: Redes e Links -->
+            <div>
+                <h4 class="font-semibold text-lg mb-4 border-b border-gray-700 pb-1">Conecte-se</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="https://www.linkedin.com/in/jurispaulomendes/" target="_blank" class="hover:text-blue-400 transition duration-300">LinkedIn</a></li>
+                    <li><a href="#experiencia" class="hover:text-blue-400 transition duration-300">Meu Currículo</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition duration-300">Políticas do Site</a></li>
+                </ul>
+            </div>
+             <!-- Coluna 4: OAB/Comissões -->
+            <div>
+                <h4 class="font-semibold text-lg mb-4 border-b border-gray-700 pb-1">Atuação Institucional</h4>
+                <p class="text-sm text-gray-400">Membro de Comissões da OAB/GO:</p>
+                <ul class="mt-2 text-sm text-gray-500 space-y-1">
+                    <li>Inovação</li>
+                    <li>Direito Militar</li>
+                    <li>Processo Legislativo</li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; <span id="current-year"></span> Dr. Paulo Mendes. Desenvolvido para promoção de conteúdo em Direito Público.
+        </div>
+    </footer>
+
+    <!-- Script JavaScript para interatividade e Firebase -->
+    <script type="module">
+        // Importações Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, onSnapshot, orderBy, serverTimestamp, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        // REMOVIDO: importação de getStorage, ref, uploadBytesResumable, getDownloadURL, pois não usamos mais Storage
+
+        
+        // Variáveis Globais (Fornecidas pelo ambiente)
+        let appId = null;
+        let firebaseConfig = null;
+        let initialAuthToken = null;
+
+        let db, auth, userId = null; // storage removido
+
+        // Elementos UI Certificações
+        const certificationsGrid = document.getElementById('certifications-grid');
+        const certLoadingMessage = document.getElementById('cert-loading-message');
+        const certUploadModal = document.getElementById('cert-upload-modal');
+        const certUploadForm = document.getElementById('cert-upload-form');
+        const submitCertButton = document.getElementById('submit-cert-upload');
+        const loadingSpinnerCert = document.getElementById('loading-spinner-cert');
+        const submitTextCert = document.getElementById('submit-text-cert');
+
+        // Elementos UI Artigos
+        const articlesGrid = document.getElementById('articles-grid');
+        const loadingMessage = document.getElementById('loading-message');
+        const uploadModal = document.getElementById('upload-modal');
+        const uploadForm = document.getElementById('article-upload-form');
+        const submitButton = document.getElementById('submit-upload');
+        const loadingSpinnerArticle = document.getElementById('loading-spinner-article');
+        const submitTextArticle = document.getElementById('submit-text-article');
+
+        // Novos Elementos UI Perfil (Apenas referências estáticas restantes)
+        const profilePhotoDiv = document.getElementById('profile-photo');
+
+
+        /**
+         * 4. Alerta Personalizado (Substitui alert() e window.confirm())
+         */
+        function alertMessage(message, type = 'info', duration = 3000) {
+            let alertDiv = document.createElement('div');
+            alertDiv.className = `fixed top-4 right-4 p-4 rounded-lg shadow-xl text-white font-semibold z-50 transition-transform duration-500 transform translate-x-full`;
+            alertDiv.textContent = message;
+
+            if (type === 'success') {
+                alertDiv.classList.add('bg-green-600');
+            } else if (type === 'error') {
+                alertDiv.classList.add('bg-red-600');
+            } else { // info/default
+                alertDiv.classList.add('bg-blue-600');
+            }
+
+            document.body.appendChild(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.classList.remove('translate-x-full');
+                alertDiv.classList.add('translate-x-0');
+            }, 10);
+
+            setTimeout(() => {
+                alertDiv.classList.remove('translate-x-0');
+                alertDiv.classList.add('translate-x-full');
+                setTimeout(() => alertDiv.remove(), 500);
+            }, duration);
+        }
+        
+        /**
+         * 5. Funções de Manipulação do DOM
+         */
+
+        function renderCertifications(certs) {
+            certificationsGrid.innerHTML = '';
+            certLoadingMessage.classList.add('hidden');
+
+            if (certs.length === 0) {
+                certificationsGrid.innerHTML = `<p class="col-span-3 text-center text-gray-500 p-8">Nenhuma certificação carregada ainda. Use o botão "Carregar Certificado" para começar.</p>`;
+                return;
+            }
+
+            certs.forEach(cert => {
+                // Se não houver URL de ficheiro, exibe "Arquivo não fornecido"
+                const hasFile = cert.fileUrl && cert.fileUrl !== '';
+                
+                const icon = hasFile ? 
+                    `<svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.204A2.001 2.001 0 005.146 5.146L3 7.293V17.5a2 2 0 002 2h14a2 2 0 002-2v-10.207L18.854 4.382z"></path></svg>` : 
+                    `<svg class="w-5 h-5 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>`;
+
+                const certCard = `
+                    <div class="p-6 bg-gray-50 rounded-xl shadow-md border-l-4 border-blue-700 hover:shadow-lg transition duration-300">
+                        <div class="text-sm font-semibold text-blue-600 mb-1">${cert.category} (${cert.year})</div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">
+                            ${cert.title}
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Instituição: ${cert.institution}
+                        </p>
+                        ${hasFile ? 
+                            `<a href="${cert.fileUrl}" target="_blank" class="text-blue-700 font-semibold hover:underline flex items-center text-sm">
+                                ${icon} Ver Certificado
+                            </a>` : 
+                            `<div class="text-gray-500 text-sm flex items-center">${icon} Arquivo não fornecido</div>`
+                        }
+                    </div>
+                `;
+                certificationsGrid.insertAdjacentHTML('beforeend', certCard);
+            });
+        }
+
+
+        function renderArticles(articles) {
+            articlesGrid.innerHTML = '';
+            loadingMessage.classList.add('hidden');
+
+            if (articles.length === 0) {
+                articlesGrid.innerHTML = `<p class="col-span-3 text-center text-gray-500 p-8">Nenhum artigo publicado ainda. Use o botão "Carregar Artigo" para começar.</p>`;
+                return;
+            }
+
+            articles.forEach(article => {
+                const date = article.createdAt ? new Date(article.createdAt.seconds * 1000).toLocaleDateString('pt-BR') : 'Data Desconhecida';
+                // Se não houver URL de ficheiro, exibe "Arquivo não fornecido"
+                const hasFile = article.fileUrl && article.fileUrl !== '';
+                
+                const articleCard = `
+                    <article class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden border border-gray-100">
+                        <div class="p-6">
+                            <span class="text-sm font-semibold text-blue-600">${date}</span>
+                            <h3 class="text-xl font-bold text-gray-900 mt-2 mb-3">
+                                ${article.title}
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4">
+                                ${article.summary}
+                            </p>
+                            ${hasFile ? 
+                                `<a href="${article.fileUrl}" target="_blank" class="text-blue-700 font-semibold hover:underline flex items-center">
+                                    Ler/Baixar Artigo (PDF) &rarr;
+                                </a>` :
+                                `<div class="text-gray-500 text-sm flex items-center">Arquivo não fornecido</div>`
+                            }
+                        </div>
+                    </article>
+                `;
+                articlesGrid.insertAdjacentHTML('beforeend', articleCard);
+            });
+        }
+        
+        /**
+         * 6. Funções Firebase (Reorganizadas para hoisting)
+         */
+
+        // -- Utilitários Firestore --
+        function getCertificationsCollectionRef() {
+            if (!userId || !db) {
+                console.error("Usuário não autenticado ou Firebase não inicializado.");
+                return null;
+            }
+            return collection(db, `artifacts/${appId}/users/${userId}/certifications`);
+        }
+
+        function getArticlesCollectionRef() {
+            if (!userId || !db) {
+                console.error("Usuário não autenticado ou Firebase não inicializado.");
+                return null;
+            }
+            return collection(db, `artifacts/${appId}/users/${userId}/articles`);
+        }
+
+        // -- Lógica de Fetch --
+        function fetchCertifications() {
+            const certsRef = getCertificationsCollectionRef();
+            if (!certsRef) return;
+
+            certLoadingMessage.textContent = "A carregar certificações...";
+            certLoadingMessage.classList.remove('hidden');
+
+            const certsQuery = query(certsRef, orderBy("year", "desc"));
+            
+            onSnapshot(certsQuery, (snapshot) => {
+                const certs = [];
+                snapshot.forEach(doc => {
+                    certs.push({ id: doc.id, ...doc.data() });
+                });
+                renderCertifications(certs);
+            }, (error) => {
+                console.error("Erro ao carregar certificações do Firestore:", error);
+                certLoadingMessage.textContent = "Erro ao carregar certificações.";
+                alertMessage("Erro ao carregar certificações.", 'error');
+            });
+        }
+
+        function fetchArticles() {
+            const articlesRef = getArticlesCollectionRef();
+            if (!articlesRef) return;
+
+            loadingMessage.textContent = "A carregar artigos...";
+            loadingMessage.classList.remove('hidden');
+
+            const articlesQuery = query(articlesRef, orderBy("createdAt", "desc"));
+            
+            onSnapshot(articlesQuery, (snapshot) => {
+                const articles = [];
+                snapshot.forEach(doc => {
+                    articles.push({ id: doc.id, ...doc.data() });
+                });
+                renderArticles(articles);
+            }, (error) => {
+                console.error("Erro ao carregar artigos do Firestore:", error);
+                alertMessage("Erro ao carregar artigos.", 'error');
+            });
+        }
+        
+        // -- Lógica de Handlers (Apenas Firestore, Sem Storage) --
+        async function handleCertUpload(e) {
+            e.preventDefault();
+            
+            if (!userId) {
+                alertMessage("Por favor, autentique-se primeiro.", 'error');
+                return;
+            }
+            if (!db) {
+                alertMessage("Erro: O Firebase (Firestore) não está inicializado corretamente.", 'error');
+                return;
+            }
+
+            const title = document.getElementById('cert-title').value.trim();
+            const institution = document.getElementById('cert-institution').value.trim();
+            const category = document.getElementById('cert-category').value.trim();
+            const year = parseInt(document.getElementById('cert-year').value.trim(), 10);
+            const fileUrlInput = document.getElementById('cert-file-url');
+            
+            const fileUrl = (fileUrlInput && fileUrlInput.value.trim().length > 0) ? fileUrlInput.value.trim() : '';
+
+            if (!title || !institution || !category || isNaN(year)) {
+                alertMessage("Por favor, preencha todos os campos obrigatórios.", 'error');
+                return;
+            }
+
+            submitCertButton.disabled = true;
+            loadingSpinnerCert.classList.remove('hidden');
+            submitTextCert.textContent = "A Guardar...";
+            
+            try {
+                const newCert = {
+                    title: title,
+                    institution: institution,
+                    category: category,
+                    year: year,
+                    fileUrl: fileUrl, 
+                    createdAt: serverTimestamp(),
+                };
+
+                const certsRef = getCertificationsCollectionRef();
+                await addDoc(certsRef, newCert);
+
+                alertMessage("Certificação publicada com sucesso!", 'success');
+                certUploadForm.reset();
+                certUploadModal.classList.remove('open');
+            } catch (error) {
+                console.error("Erro completo na publicação de Certificado (Firestore):", error);
+                alertMessage(`Falha na publicação: ${error.message || "Erro desconhecido"}`, 'error', 5000);
+            } finally {
+                submitCertButton.disabled = false;
+                loadingSpinnerCert.classList.add('hidden');
+                submitTextCert.textContent = "Carregar e Guardar";
+            }
+        }
+
+        async function handleArticleUpload(e) {
+            e.preventDefault();
+            
+            if (!userId) {
+                alertMessage("Por favor, autentique-se primeiro.", 'error');
+                return;
+            }
+            if (!db) {
+                alertMessage("Erro: O Firebase (Firestore) não está inicializado corretamente.", 'error');
+                return;
+            }
+
+            const title = document.getElementById('article-title').value.trim();
+            const summary = document.getElementById('article-summary').value.trim();
+            const fileUrlInput = document.getElementById('article-file-url');
+            
+            const fileUrl = (fileUrlInput && fileUrlInput.value.trim().length > 0) ? fileUrlInput.value.trim() : '';
+            
+            if (!title || !summary) {
+                alertMessage("Por favor, preencha todos os campos de texto.", 'error');
+                return;
+            }
+
+            submitButton.disabled = true;
+            loadingSpinnerArticle.classList.remove('hidden');
+            submitTextArticle.textContent = "A Guardar...";
+
+            try {
+                const newArticle = {
+                    title: title,
+                    summary: summary,
+                    fileUrl: fileUrl, 
+                    createdAt: serverTimestamp(),
+                    category: 'DIREITO PÚBLICO' 
+                };
+
+                const articlesRef = getArticlesCollectionRef();
+                await addDoc(articlesRef, newArticle);
+
+                alertMessage("Artigo publicado com sucesso!", 'success');
+                uploadForm.reset();
+                uploadModal.classList.remove('open');
+            } catch (error) {
+                console.error("Erro completo na publicação de Artigo (Firestore):", error);
+                alertMessage(`Falha na publicação: ${error.message || "Erro desconhecido"}`, 'error', 5000);
+            } finally {
+                submitButton.disabled = false;
+                loadingSpinnerArticle.classList.add('hidden');
+                submitTextArticle.textContent = "Carregar e Publicar";
+            }
+        }
+
+        // -- Lógica de Inicialização Principal --
+        async function initFirebase() {
+            // Tenta obter as variáveis do ambiente
+            try {
+                appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+                initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+            } catch (e) {
+                console.error("Erro ao processar variáveis globais:", e);
+            }
+            
+            if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId) {
+                console.error("Firebase configuration is missing or incomplete.");
+                alertMessage("Erro de Configuração: As configurações do Firebase estão em falta ou incompletas. Tente recarregar a página.", 'error', 7000);
+                
+                submitButton.disabled = true;
+                submitCertButton.disabled = true;
+                articlesGrid.innerHTML = `<p class="col-span-3 text-center text-red-500 p-8">Erro: Falha ao inicializar o Firebase. Verifique a configuração da aplicação.</p>`;
+                certificationsGrid.innerHTML = `<p class="col-span-3 text-center text-red-500 p-8">Erro: Falha ao inicializar o Firebase.</p>`;
+                
+                return;
+            }
+
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            // storage não é mais necessário
+
+            try {
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Erro na autenticação Firebase:", error);
+                alertMessage("Erro de Autenticação: Falha ao iniciar sessão.", 'error', 5000);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    userId = user.uid;
+                    submitButton.disabled = false;
+                    submitCertButton.disabled = false;
+                    
+                    fetchArticles();
+                    fetchCertifications(); 
+                } else {
+                    userId = null;
+                    submitButton.disabled = true;
+                    submitCertButton.disabled = true;
+                    
+                    articlesGrid.innerHTML = `<p class="col-span-3 text-center text-gray-500 p-8">Inicie a sessão para ver os artigos.</p>`;
+                    certificationsGrid.innerHTML = `<p class="col-span-3 text-center text-gray-500 p-8">Inicie a sessão para ver as certificações.</p>`;
+                }
+            });
+        }
+
+
+        /**
+         * 7. Inicialização e Event Listeners
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Aguardando variáveis do ambiente Canvas...");
+            setTimeout(() => {
+                initFirebase();
+                document.getElementById('current-year').textContent = new Date().getFullYear();
+            }, 500); 
+
+            // 3. Configuração do Modal Certificações
+            document.getElementById('open-cert-upload-modal').addEventListener('click', () => {
+                if (submitCertButton.disabled) {
+                    alertMessage("Autenticação pendente. Aguarde o carregamento.", 'info', 4000);
+                    return;
+                }
+                certUploadModal.classList.add('open');
+            });
+            document.getElementById('close-cert-upload-modal').addEventListener('click', () => {
+                certUploadModal.classList.remove('open');
+            });
+            certUploadForm.addEventListener('submit', handleCertUpload);
+
+
+            // 4. Configuração do Modal Artigos
+            document.getElementById('open-upload-modal').addEventListener('click', () => {
+                if (submitButton.disabled) {
+                    alertMessage("Autenticação pendente. Aguarde o carregamento.", 'info', 4000);
+                    return;
+                }
+                uploadModal.classList.add('open');
+            });
+            document.getElementById('close-upload-modal').addEventListener('click', () => {
+                uploadModal.classList.remove('open');
+            });
+            uploadForm.addEventListener('submit', handleArticleUpload);
+            
+            // 5. Adiciona a função de rolagem suave aos links de navegação
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#') {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                        return; 
+                    }
+
+                    if (href && href.length > 1) { 
+                        e.preventDefault();
+                        const targetElement = document.querySelector(href);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
